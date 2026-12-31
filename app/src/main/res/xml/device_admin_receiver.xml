@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Declares which device-admin policies this app is allowed to use.
+  We only ever request to be a PROFILE OWNER of a work profile - never full
+  device-owner control - so this list is intentionally minimal. Do not add
+  policies (wipe-data, lock-now, etc.) that this app doesn't actually use:
+  Android shows every declared policy to the user on the consent screen, and
+  unused ones just look suspicious and hurt trust for no benefit.
+-->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <limit-password />
+        <watch-login />
+    </uses-policies>
+</device-admin>

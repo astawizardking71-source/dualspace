@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">DualSpace</string>
+    <string name="admin_receiver_description">Lets DualSpace create and manage an isolated business profile on this device.</string>
+
+    <string name="setup_title">Create a passcode</string>
+    <string name="setup_subtitle">You\'ll use this to unlock DualSpace</string>
+    <string name="confirm_title">Confirm your passcode</string>
+    <string name="unlock_title">Enter passcode</string>
+    <string name="mismatch_error">Passcodes don\'t match. Try again.</string>
+    <string name="wrong_passcode">Wrong passcode</string>
+    <string name="too_many_attempts">Too many attempts. Try again in %1$d seconds.</string>
+    <string name="use_biometric">Use fingerprint instead</string>
+    <string name="biometric_prompt_title">Unlock DualSpace</string>
+    <string name="biometric_prompt_subtitle">Use your fingerprint or face to continue</string>
+
+    <string name="welcome_title">Set up your business space</string>
+    <string name="welcome_body">DualSpace creates a separate, isolated Android profile on this device. Install the business copy of WhatsApp, Instagram or Snapchat inside it to run both accounts at once, fully logged in, with no switching.</string>
+    <string name="welcome_cta">Create business space</string>
+    <string name="provisioning_unavailable">This device can\'t create a work profile right now (some manufacturers restrict this when another profile already exists). Check Settings &gt; Accounts.</string>
+
+    <string name="dashboard_title">Your spaces</string>
+    <string name="personal_space">Personal</string>
+    <string name="business_space">Business</string>
+    <string name="open_in_business">Open in Business space</string>
+    <string name="not_installed_in_business">Not installed in Business space yet</string>
+    <string name="install_hint">Tap to open the Business space Play Store and install it there</string>
+    <string name="remove_business_space">Remove business space\u2026</string>
+    <string name="remove_business_space_warning">This permanently deletes the business space and every account logged into it. This can\'t be undone.</string>
+</resources>

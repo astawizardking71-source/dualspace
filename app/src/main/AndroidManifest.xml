@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Needed to query/launch apps that live inside the work profile (API 26+). -->
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_PROFILES" />
+
+    <!-- Lets this app see other installed apps' launcher activities (Android 11+ package visibility). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.DualSpace"
+        android:usesCleartextTraffic="false">
+
+        <!-- Gate: every cold launch of the app passes through the passcode lock first. -->
+        <activity
+            android:name=".lock.LockActivity"
+            android:exported="true"
+            android:theme="@style/Theme.DualSpace.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.ProvisioningActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".lock.SetupPasscodeActivity"
+            android:exported="false" />
+
+        <!-- Required receiver for this app to become the work profile's Profile Owner. -->
+        <receiver
+            android:name=".admin.DualSpaceAdminReceiver"
+            android:label="@string/app_name"
+            android:description="@string/admin_receiver_description"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_receiver" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>
